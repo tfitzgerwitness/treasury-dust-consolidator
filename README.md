@@ -1,32 +1,18 @@
-# React + TypeScript + Vite
+# Treasury Dust & Yield Consolidator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A non-custodial **Safe{Wallet} App** that enables DAO treasuries and multisig operators to batch-sweep multiple low-value ERC-20 tokens ("dust") into ETH, USDC, or yield-bearing tokens in a single multisig signature.
 
-Currently, two official plugins are available:
+### Launch App
+👉 **[Open in Safe{Wallet}](https://app.safe.global/apps/open?appUrl=https%3A%2F%2Ftreasury-dust-consolidator.netlify.app)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+*(Or visit [treasury-dust-consolidator.netlify.app](https://treasury-dust-consolidator.netlify.app) for standalone overview and launch instructions.)*
 
-## React Compiler
+### Key Features
+- **1-Signature Batch Sweeps:** Combines ERC-20 token approvals and CoW Protocol presign orders into a single Safe batch transaction—eliminating repetitive signer fatigue.
+- **MEV-Protected Execution:** All swaps settle natively through CoW Protocol's audited `GPv2Settlement` contracts (`0x9008D19f58AAbD9eD0D60971565AA8510560ab41`), protecting treasury swaps from sandwich attacks and front-running.
+- **Accounting & Tax Export:** Generates an immediate, downloadable CSV ledger of swept tokens, amounts, and output proceeds for treasury bookkeeping and tax reconciliation.
+- **Multi-Chain Support:** Ethereum Mainnet, Arbitrum, Base, Optimism, Polygon, and Gnosis Chain.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
-```
-
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Security & Architecture
+- **100% Non-Custodial:** The application acts purely as a Safe transaction builder. Funds never leave the user's Safe{Wallet} until all required multisig owners sign and execute the batch transaction on-chain.
+- **Canonical Settlement:** Uses CoW Protocol's batch auction infrastructure (`setPreSignature`) for deterministic, gasless-execution settlement.
