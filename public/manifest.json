@@ -1,0 +1,5 @@
+{
+  "name": "Treasury Dust & Yield Consolidator",
+  "description": "Batch-sweep fragmented ERC-20 treasury dust into USDC, WETH, or yield-bearing stablecoins in one gas-efficient Safe transaction with tax-ready CSV exports.",
+  "iconPath": "icon.svg"
+}

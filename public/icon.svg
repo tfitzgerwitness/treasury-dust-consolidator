@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+  <circle cx="72" cy="76" r="14" fill="#a7f3d0" opacity="0.9"/>
+  <circle cx="128" cy="60" r="12" fill="#6ee7b7" opacity="0.85"/>
+  <circle cx="184" cy="76" r="14" fill="#a7f3d0" opacity="0.9"/>
+  <path d="M72 96 L128 136 L184 96" stroke="#d1fae5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path d="M128 78 L128 136" stroke="#d1fae5" stroke-width="10" stroke-linecap="round"/>
+  <rect x="84" y="152" width="88" height="48" rx="12" fill="#ffffff"/>
+  <text x="128" y="184" font-family="system-ui, sans-serif" font-size="26" font-weight="800" fill="#065f46" text-anchor="middle">USDC</text>
+</svg>
