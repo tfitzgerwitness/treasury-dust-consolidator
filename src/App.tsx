@@ -13,8 +13,8 @@ type TokenItem = Awaited<ReturnType<typeof sdk.safe.experimental_getBalances>>['
 const PARTNER_FEE_RECIPIENT = '0x486b18ec78a9bc97a6ab558eb2369199c4f3be78';
 const PARTNER_FEE_BPS = 25; // 0.25% fee
 
-const COW_VAULT_RELAYER = '0xC92E8bdf79f0507f65a392b0ab4667716BFE0110';
-const COW_SETTLEMENT = '0x9008D19f58AAbD9eD0D60971565AA8510560ab41';
+export const COW_VAULT_RELAYER = '0xC92E8bdf79f0507f65a392b0ab4667716BFE0110';
+export const COW_SETTLEMENT = '0x9008D19f58AAbD9eD0D60971565AA8510560ab41';
 
 const TARGET_ASSETS: Record<number, { symbol: string; address: string; decimals: number }[]> = {
   1: [
@@ -54,14 +54,14 @@ const COW_API_BASE: Record<number, string> = {
   100: 'https://api.cow.fi/xdai/api/v1',
 };
 
-function encodeErc20Approve(spender: string, amountHex: string): string {
+export function encodeErc20Approve(spender: string, amountHex: string): string {
   const selector = '0x095ea7b3';
   const paddedSpender = spender.toLowerCase().replace('0x', '').padStart(64, '0');
   const paddedAmount = amountHex.replace('0x', '').padStart(64, '0');
   return `${selector}${paddedSpender}${paddedAmount}`;
 }
 
-function encodeSetPreSignature(orderUid: string, signed: boolean): string {
+export function encodeSetPreSignature(orderUid: string, signed: boolean): string {
   const selector = '0xec6cb13f';
   const offset = '0000000000000000000000000000000000000000000000000000000000000040';
   const boolWord = signed ? '1'.padStart(64, '0') : '0'.padStart(64, '0');
