@@ -35,8 +35,6 @@ When loaded inside Safe{Wallet}, the generated multisig batch is independently d
 
 ### On-Chain Verification & Audit Sample
 * **Unit Tests:** Run `npx vitest run` to verify exact-amount `approve()` and `setPreSignature()` calldata encoding (`src/approve.test.ts`).
-* **Sample Sweep Tx:** *(Pending first live test Safe execution)*
-* **Sample Audit CSV:** *(Pending upload)*
 
 ---
 
