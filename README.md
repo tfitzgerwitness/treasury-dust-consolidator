@@ -19,6 +19,27 @@ A non-custodial Safe{Wallet} App that enables DAO treasuries to batch-sweep resi
 
 ---
 
+## Live Safe{Wallet} Simulation Proof
+
+When loaded inside Safe{Wallet}, the generated multisig batch is independently decoded and verified by Safe's native transaction UI before any signer approves it:
+
+* **Strict Exact-Amount Allowances:** Every ERC-20 `approve()` call is capped to the exact balance selected for consolidation—never `uint256.max` or unlimited allowances.
+* **Canonical Spender Verification:** The decoded spender resolves strictly to CoW Protocol's official `GPv2VaultRelayer` (`0xC92E8bdf79f0507f65a392b0ab4667716BFE0110`).
+* **Zero Custom Contracts:** The batched call list alternates exclusively between ERC-20 `approve()` calls and `GPv2Settlement: setPreSignature()` calls (`0x9008D19f58AAbD9eD0D60971565AA8510560ab41`).
+
+![Exact-amount ERC-20 allowances in Safe{Wallet}](docs/safe-allowances-preview.png)
+![Canonical GPv2VaultRelayer spender and batch action list](docs/safe-batch-actions.png)
+![Safe{Wallet} batch simulation and gas details](docs/safe-batch-actions2.png)
+
+> **Note on Safe warnings:** Safe{Wallet} displays a standard informational notice (*"Swap bundled with other actions"*) because token approvals and `setPreSignature` calls are combined into a single atomic multisig batch.
+
+### On-Chain Verification & Audit Sample
+* **Unit Tests:** Run `npx vitest run` to verify exact-amount `approve()` and `setPreSignature()` calldata encoding (`src/approve.test.ts`).
+* **Sample Sweep Tx:** *(Pending first live test Safe execution)*
+* **Sample Audit CSV:** *(Pending upload)*
+
+---
+
 ## How to Add to Safe{Wallet}
 
 Because this app runs natively inside the Safe{Wallet} iframe context, open it directly from your Safe dashboard:
